@@ -1,0 +1,653 @@
+@use 'variables' as *;
+
+// Reset básico
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: $bg-app;
+  color: $text-primary;
+  font-family: $font-family;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+// Layout general (ancho completo 100%)
+.app {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.app-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-md;
+  padding: $space-md $space-xl;
+  background-color: $bg-surface;
+  border-bottom: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  &__title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__user {
+    font-size: 0.85rem;
+    color: $text-secondary;
+  }
+}
+
+.app-main {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  padding: $space-lg $space-xl;
+}
+
+.app-status {
+  padding: $space-xl;
+  color: $text-secondary;
+  font-size: 1rem;
+
+  &--error {
+    color: $danger;
+  }
+}
+
+// Controles reutilizables (inputs y botones)
+.input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background-color: $bg-input;
+  color: $text-primary;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    border-color: $accent;
+  }
+
+  &--compact {
+    width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.85rem;
+  }
+}
+
+textarea.input {
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background-color: $bg-card;
+  color: $text-primary;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: $bg-card-hover;
+    border-color: $border-hover;
+  }
+
+  &--primary {
+    background-color: $accent;
+    border-color: $accent;
+    color: #ffffff;
+
+    &:hover {
+      background-color: $accent-hover;
+      border-color: $accent-hover;
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    border-color: $border-color;
+    color: $text-primary;
+
+    &:hover {
+      background-color: $bg-card;
+      border-color: $border-hover;
+    }
+  }
+
+  &--icon {
+    padding: 0.45rem;
+  }
+
+  &--danger {
+    color: $danger;
+
+    &:hover {
+      background-color: rgba($danger, 0.15);
+      border-color: $danger;
+      color: #fca5a5;
+    }
+  }
+}
+
+// Vista de listado de tableros (BoardList)
+.board-list {
+  width: 100%;
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-bottom: $space-xl;
+
+    .input {
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: $space-md;
+  }
+}
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: $space-md;
+  background-color: $bg-surface;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: $border-hover;
+    box-shadow: $shadow-md;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $text-primary;
+    overflow-wrap: anywhere;
+
+    svg {
+      flex-shrink: 0;
+      color: $accent;
+    }
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+    color: $text-secondary;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    display: block;
+    margin-top: auto;
+    padding-top: $space-xs;
+    font-size: 0.8rem;
+    color: $text-muted;
+  }
+
+  &__edit {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    margin-top: $space-xs;
+  }
+}
+
+// Vista de tablero Kanban (BoardView)
+.board-view {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  &__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-md;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  &__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $text-primary;
+    overflow-wrap: anywhere;
+  }
+
+  &__stats {
+    font-size: 0.85rem;
+    color: $text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-sm;
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+  }
+}
+
+.kanban-board {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: $space-md;
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem $space-md;
+  scrollbar-color: $border-hover $bg-app;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $bg-surface;
+    border-radius: $radius-sm;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $border-hover;
+    border-radius: $radius-sm;
+  }
+}
+
+// Columna Kanban y tarjetas (ListColumn)
+.list-column {
+  flex: 0 0 $column-width;
+  width: $column-width;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: $space-md;
+  background-color: $bg-column;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-xs;
+  }
+
+  &__title {
+    min-width: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: $text-primary;
+    overflow-wrap: anywhere;
+  }
+
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    flex-shrink: 0;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    margin-top: auto;
+    padding-top: $space-xs;
+  }
+}
+
+.kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: 0.75rem;
+  background-color: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background-color: $bg-card-hover;
+    border-color: $border-hover;
+  }
+
+  &__title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $text-primary;
+    overflow-wrap: anywhere;
+  }
+
+  &__desc {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: $text-secondary;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-xs;
+    padding-top: 0.2rem;
+  }
+
+  &__select {
+    flex: 1;
+    min-width: 0;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $bg-input;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: $accent;
+    }
+  }
+}
+
+// Modales (CardModal y LabelManager)
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $space-md;
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-lg;
+  background-color: $bg-surface;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  color: $text-primary;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-sm;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $text-secondary;
+    }
+
+    h4 {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    > .btn--primary {
+      align-self: flex-start;
+    }
+  }
+
+  &__form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-sm;
+
+    .input {
+      flex: 1 1 160px;
+      min-width: 0;
+    }
+
+    select.input {
+      flex: 0 1 130px;
+    }
+  }
+
+  &__divider {
+    width: 100%;
+    margin: $space-xs 0;
+    border: 0;
+    border-top: 1px solid $border-color;
+  }
+
+  &__empty {
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+}
+
+.label-list,
+.checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-sm;
+    padding: 0.6rem 0.75rem;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.label-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: $radius-sm;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+
+  &--green {
+    background-color: #216e4e;
+  }
+
+  &--yellow {
+    background-color: #e2b203;
+    color: #172b4d;
+  }
+
+  &--orange {
+    background-color: #d97706;
+  }
+
+  &--red {
+    background-color: #c9372c;
+  }
+
+  &--purple {
+    background-color: #6e5dc6;
+  }
+
+  &--blue {
+    background-color: #0c66e4;
+  }
+
+  &--sky {
+    background-color: #2898bd;
+    color: #0f172a;
+  }
+
+  &--lime {
+    background-color: #6a9a23;
+    color: #0f172a;
+  }
+
+  &--pink {
+    background-color: #ae4787;
+  }
+
+  &--black {
+    background-color: #334155;
+    border: 1px solid $border-hover;
+  }
+}
+
+// Ajuste sencillo para pantallas pequeñas
+@media (max-width: 640px) {
+  .app-header,
+  .app-main {
+    padding-inline: $space-md;
+  }
+
+  .board-list__form .input {
+    max-width: 100%;
+  }
+
+  .modal {
+    padding: $space-md;
+  }
+}

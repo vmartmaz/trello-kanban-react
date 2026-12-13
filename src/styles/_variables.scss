@@ -1,0 +1,41 @@
+// Colores del tema oscuro tipo Kanban
+$bg-app: #0f172a;
+$bg-surface: #1e293b;
+$bg-column: #162032;
+$bg-card: #243247;
+$bg-card-hover: #2c3d57;
+$bg-input: #0f172a;
+
+$border-color: #334155;
+$border-hover: #475569;
+
+$text-primary: #f1f5f9;
+$text-secondary: #94a3b8;
+$text-muted: #64748b;
+
+$accent: #3b82f6;
+$accent-hover: #2563eb;
+$danger: #ef4444;
+$danger-hover: #dc2626;
+
+// Tipografía
+$font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// Espaciados
+$space-xs: 0.35rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+
+// Radios
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 12px;
+
+// Sombras
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+
+// Dimensiones Kanban
+$column-width: 290px;
